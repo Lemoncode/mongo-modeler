@@ -55,6 +55,7 @@ export const CanvasSchemaProvider: React.FC<Props> = props => {
 
   const createEmptySchema = () => {
     setSchema(createDefaultDatabaseSchemaVm());
+    clearClipboard();
   };
 
   const updateFullTable = (table: TableVm) => {
@@ -302,6 +303,11 @@ export const CanvasSchemaProvider: React.FC<Props> = props => {
 
       setPasteOffset(newOffset);
     }
+  };
+
+  const clearClipboard = () => {
+    setClipboardTable(null);
+    setPasteOffset({ x: 0, y: 0 });
   };
 
   return (
