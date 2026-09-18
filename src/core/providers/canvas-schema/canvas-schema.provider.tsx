@@ -52,6 +52,7 @@ export const CanvasSchemaProvider: React.FC<Props> = props => {
 
   const createEmptySchema = () => {
     setSchema(createDefaultDatabaseSchemaVm());
+    clearClipboard();
   };
 
   const updateFullTable = (table: TableVm) => {
@@ -255,7 +256,6 @@ export const CanvasSchemaProvider: React.FC<Props> = props => {
         copySelectedTable,
         pasteTable,
         hasClipboardContent: Boolean(clipboardTable),
-        clearClipboard,
       }}
     >
       {children}
